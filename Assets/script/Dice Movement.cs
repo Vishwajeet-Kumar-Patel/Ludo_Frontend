@@ -33,7 +33,7 @@ public class DiceMovement : MonoBehaviour
     {
         yield return new WaitForSeconds(0.6f);
 
-        diceValue = (6);//Random.Range(1, 7); // 1 to 6 (actual dice values)
+        diceValue = Random.Range(1, 7); // 1 to 6 (actual dice values)
         Debug.Log("Dice rolled: " + diceValue);
 
         diceAnimator.SetActive(false);

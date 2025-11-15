@@ -46,15 +46,22 @@ public class tokenMovement : MonoBehaviour
     {
         // Token can move if:
         // 1. It hasn't started yet and dice is 6 (to leave home)
-        // 2. It's already in play (on the board)
+        // 2. It has started and is in play (can move with any dice value)
         
         if (!hasStarted && diceValue == 6)
         {
+            Debug.Log($"{playerName} can start with a 6!");
             return true; // Can start with a 6
         }
         else if (hasStarted && isInPlay)
         {
-            return true; // Can continue moving
+            Debug.Log($"{playerName} can move {diceValue} steps (already in play)");
+            return true; // Can continue moving with any dice value
+        }
+        else if (!hasStarted && diceValue != 6)
+        {
+            Debug.Log($"{playerName} needs to roll a 6 to start (rolled {diceValue})");
+            return false;
         }
         
         return false; // Cannot move
@@ -78,47 +85,72 @@ public class tokenMovement : MonoBehaviour
     private System.Collections.IEnumerator MoveAlongPath(int steps)
     {
         // If token hasn't started yet and rolled 6, move to first position
-        
+        if (!hasStarted && steps == 6)
+        {
+            Debug.Log($"{playerName} starting from home with a 6!");
+            hasStarted = true;
+            isInPlay = true;
+            currentPointIndex = 0; // Move to first position on the board
+            
+            Vector3 startPos = transform.position;
+            Vector3 firstPos = pathPoints[0].position;
+
+            // Smooth movement to first position
+            float elapsed = 0f;
+            float moveDuration = 1f / moveSpeed;
+
+            while (elapsed < moveDuration)
+            {
+                transform.position = Vector3.Lerp(startPos, firstPos, elapsed / moveDuration);
+                elapsed += Time.deltaTime;
+                yield return null;
+            }
+
+            transform.position = firstPos;
+            transform.SetParent(pathPoints[0]);
+            
+            Debug.Log($"{playerName} is now on the board at position 0!");
+            CheckForTokenCollision(pathPoints[0]);
+        }
+        else if (hasStarted && isInPlay)
+        {
             // Normal movement for tokens already in play
             for (int i = 0; i < steps; i++)
             {
-            if (currentPointIndex + 1 < pathPoints.Length)
-            {
-                currentPointIndex++;
-                Vector3 nextPos = pathPoints[currentPointIndex].position;
-
-                // Smooth movement with adjustable speed
-                float elapsed = 0f;
-                float moveDuration = 1f / moveSpeed;
-                Vector3 startPos = transform.position;
-
-                while (elapsed < moveDuration)
+                if (currentPointIndex + 1 < pathPoints.Length)
                 {
-                    transform.position = Vector3.Lerp(startPos, nextPos, elapsed / moveDuration);
-                    elapsed += Time.deltaTime;
-                    yield return null;
+                    currentPointIndex++;
+                    Vector3 nextPos = pathPoints[currentPointIndex].position;
+
+                    // Smooth movement with adjustable speed
+                    float elapsed = 0f;
+                    float moveDuration = 1f / moveSpeed;
+                    Vector3 startPos = transform.position;
+
+                    while (elapsed < moveDuration)
+                    {
+                        transform.position = Vector3.Lerp(startPos, nextPos, elapsed / moveDuration);
+                        elapsed += Time.deltaTime;
+                        yield return null;
+                    }
+
+                    transform.position = nextPos;
+
+                    yield return new WaitForSeconds(0.1f);
+                    
+                    // Check for collision only on the final landing position
+                    if (i == steps - 1)
+                    {
+                        transform.SetParent(pathPoints[currentPointIndex]);
+                        CheckForTokenCollision(pathPoints[currentPointIndex]);
+                    }
                 }
-
-                transform.position = nextPos;
-
-
-                // Check for token collision at new position
-
-
-                yield return new WaitForSeconds(0.1f);
-                if (i == steps - 1)
+                else
                 {
-                    transform.SetParent(pathPoints[currentPointIndex]);
-                    CheckForTokenCollision(pathPoints[currentPointIndex]);
+                    Debug.Log($"{playerName} has reached the end of the path!");
+                    break;
                 }
-                
-                }
-            else
-            {
-                Debug.Log($"{playerName} has reached the end of the path!");
-                break;
             }
-            
         }
     }
 
@@ -224,8 +256,8 @@ public class tokenMovement : MonoBehaviour
         }
 
         transform.position = homePos;
-        transform.SetParent(pathPoints[0]); // Detach from any path point
-        currentPointIndex = 0;
+        transform.SetParent(null); // Detach from any path point
+        Debug.Log($"{playerName} is back at home position");
     }
     
     // Method to reset token to starting position
@@ -235,6 +267,7 @@ public class tokenMovement : MonoBehaviour
         isInPlay = false;
         currentPointIndex = -1;
         transform.position = originalHomePosition;
+        transform.SetParent(null); // Detach from any path point
         Debug.Log($"{playerName} token reset to home");
     }
     

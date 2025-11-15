@@ -780,6 +780,11 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5601674525523930377, guid: 5b0652daa914e984ea3308b0846cd732, type: 3}
   m_PrefabInstance: {fileID: 89843572}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &90108792 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8396591048582204149, guid: 2c4e198c2568a7c47b54294252959e14, type: 3}
+  m_PrefabInstance: {fileID: 1513625318}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &114996852
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3509,7 +3514,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 5601674525523930377, guid: 5b0652daa914e984ea3308b0846cd732, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1140506333}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b0652daa914e984ea3308b0846cd732, type: 3}
 --- !u!224 &673738053 stripped
@@ -3720,6 +3728,11 @@ PrefabInstance:
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5601674525523930377, guid: 5b0652daa914e984ea3308b0846cd732, type: 3}
   m_PrefabInstance: {fileID: 801042742}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &822782335 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8396591048582204149, guid: 2c4e198c2568a7c47b54294252959e14, type: 3}
+  m_PrefabInstance: {fileID: 5664280650072519765}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &854594859
 PrefabInstance:
@@ -4129,6 +4142,11 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5601674525523930377, guid: 5b0652daa914e984ea3308b0846cd732, type: 3}
   m_PrefabInstance: {fileID: 983978290}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &985149043 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8396591048582204149, guid: 2c4e198c2568a7c47b54294252959e14, type: 3}
+  m_PrefabInstance: {fileID: 2145809062}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1001734636
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4457,7 +4475,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 1377801005}
+    m_TransformParent: {fileID: 673738053}
     m_Modifications:
     - target: {fileID: 183678683361015738, guid: ecd8d7d7600eb4448aa826f4cb24c927, type: 3}
       propertyPath: m_Name
@@ -5441,10 +5459,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects:
-    - targetCorrespondingSourceObject: {fileID: 5601674525523930377, guid: 5b0652daa914e984ea3308b0846cd732, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1140506333}
+    m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b0652daa914e984ea3308b0846cd732, type: 3}
 --- !u!224 &1377801005 stripped
@@ -6465,13 +6480,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8396591048582204149, guid: 2c4e198c2568a7c47b54294252959e14, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1513625322}
   m_SourcePrefab: {fileID: 100100000, guid: 2c4e198c2568a7c47b54294252959e14, type: 3}
 --- !u!224 &1513625319 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4933670782346051048, guid: 2c4e198c2568a7c47b54294252959e14, type: 3}
   m_PrefabInstance: {fileID: 1513625318}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1513625322
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 90108792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 366a4ede75d5bb149a83278c9a3387ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerName: Player
+  playerColor: {r: 1, g: 1, b: 1, a: 1}
+  playerId: 0
+  playerTokens: []
+  diceController: {fileID: 0}
+  gameController: {fileID: 0}
 --- !u!1001 &1515747366
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7975,6 +8011,11 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 5601674525523930377, guid: 5b0652daa914e984ea3308b0846cd732, type: 3}
   m_PrefabInstance: {fileID: 1899917512}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1922463324 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8396591048582204149, guid: 2c4e198c2568a7c47b54294252959e14, type: 3}
+  m_PrefabInstance: {fileID: 2126258961}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1923477497
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9090,13 +9131,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8396591048582204149, guid: 2c4e198c2568a7c47b54294252959e14, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2126258965}
   m_SourcePrefab: {fileID: 100100000, guid: 2c4e198c2568a7c47b54294252959e14, type: 3}
 --- !u!224 &2126258962 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4933670782346051048, guid: 2c4e198c2568a7c47b54294252959e14, type: 3}
   m_PrefabInstance: {fileID: 2126258961}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2126258965
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1922463324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 366a4ede75d5bb149a83278c9a3387ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerName: Player
+  playerColor: {r: 1, g: 1, b: 1, a: 1}
+  playerId: 0
+  playerTokens: []
+  diceController: {fileID: 0}
+  gameController: {fileID: 0}
 --- !u!1001 &2142231527
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9396,13 +9458,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8396591048582204149, guid: 2c4e198c2568a7c47b54294252959e14, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2145809066}
   m_SourcePrefab: {fileID: 100100000, guid: 2c4e198c2568a7c47b54294252959e14, type: 3}
 --- !u!224 &2145809063 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4933670782346051048, guid: 2c4e198c2568a7c47b54294252959e14, type: 3}
   m_PrefabInstance: {fileID: 2145809062}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2145809066
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 985149043}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 366a4ede75d5bb149a83278c9a3387ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerName: Player
+  playerColor: {r: 1, g: 1, b: 1, a: 1}
+  playerId: 0
+  playerTokens: []
+  diceController: {fileID: 0}
+  gameController: {fileID: 0}
 --- !u!1001 &1831265095003543906
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9931,13 +10014,34 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8396591048582204149, guid: 2c4e198c2568a7c47b54294252959e14, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5664280650072519769}
   m_SourcePrefab: {fileID: 100100000, guid: 2c4e198c2568a7c47b54294252959e14, type: 3}
 --- !u!224 &5664280650072519766 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 4933670782346051048, guid: 2c4e198c2568a7c47b54294252959e14, type: 3}
   m_PrefabInstance: {fileID: 5664280650072519765}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &5664280650072519769
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 822782335}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 366a4ede75d5bb149a83278c9a3387ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  playerName: Player
+  playerColor: {r: 1, g: 1, b: 1, a: 1}
+  playerId: 0
+  playerTokens: []
+  diceController: {fileID: 0}
+  gameController: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

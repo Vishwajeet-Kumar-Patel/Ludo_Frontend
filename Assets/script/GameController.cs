@@ -13,6 +13,7 @@ public class GameController : MonoBehaviour
     [Header("Game References")]
     public DiceMovement diceMovement;
     public tokenMovement[] allTokens;
+    public Player[] players; // Optional: Array of Player objects for advanced management
     
     private bool isSimultaneousMode = true;
     private int currentPlayerIndex = 0;
@@ -61,6 +62,28 @@ public class GameController : MonoBehaviour
                 allTokens[i].playerName = playerNames[i];
                 allTokens[i].SetTokenColor(playerColors[i]);
             }
+        }
+        
+        // Setup Player objects if they exist
+        SetupPlayers();
+    }
+    
+    void SetupPlayers()
+    {
+        if (players != null && players.Length > 0)
+        {
+            for (int i = 0; i < players.Length && i < playerNames.Length; i++)
+            {
+                if (players[i] != null)
+                {
+                    players[i].playerName = playerNames[i];
+                    players[i].playerColor = playerColors[i];
+                    players[i].playerId = i;
+                    players[i].diceController = diceMovement;
+                    players[i].gameController = this;
+                }
+            }
+            Debug.Log($"Initialized {players.Length} Player objects");
         }
     }
     
@@ -129,8 +152,41 @@ public class GameController : MonoBehaviour
     {
         if (!isSimultaneousMode)
         {
+            // Set current player turn to false
+            if (players != null && currentPlayerIndex < players.Length && players[currentPlayerIndex] != null)
+            {
+                players[currentPlayerIndex].SetMyTurn(false);
+            }
+            
             currentPlayerIndex = (currentPlayerIndex + 1) % playerNames.Length;
+            
+            // Set new current player turn to true
+            if (players != null && currentPlayerIndex < players.Length && players[currentPlayerIndex] != null)
+            {
+                players[currentPlayerIndex].SetMyTurn(true);
+            }
+            
             UpdateUI();
         }
+    }
+    
+    // Get detailed game status including player information
+    public string GetDetailedGameStatus()
+    {
+        string status = $"Game Mode: {(isSimultaneousMode ? "Simultaneous" : "Turn-Based")}\n";
+        
+        if (players != null && players.Length > 0)
+        {
+            status += "Player Status:\n";
+            foreach (Player player in players)
+            {
+                if (player != null)
+                {
+                    status += $"- {player.GetPlayerStatus()}\n";
+                }
+            }
+        }
+        
+        return status;
     }
 }
